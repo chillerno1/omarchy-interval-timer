@@ -32,5 +32,5 @@ cp "$HERE/share/interval-timer.svg" "$ICONS/interval-timer.svg"
 sed "s|@BIN@|$BIN|" "$HERE/share/interval-timer.desktop" >"$DATA/applications/interval-timer.desktop"
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$DATA/applications" || true
 
-echo "Installed. Open “Interval Timer” from the launcher, or run: interval-timer"
+echo "Installed. Open Interval Timer from the launcher, or run: interval-timer"
 echo "To remove it, run: $APP/uninstall.sh"
