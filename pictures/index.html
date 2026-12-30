@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Interval Timer: pictures</title>
+<style>
+  :root { --bg: #1a1b26; --fg: #a9b1d6; --accent: #7aa2f7; --line: #a9b1d644 }
+  :root.light { --bg: #eff1f5; --fg: #4c4f69; --accent: #1e66f5; --line: #4c4f6944 }
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; padding: 14px 20px; background: var(--bg); color: var(--fg); font: 14px/1.5 "JetBrainsMono Nerd Font", monospace }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px }
+  a { color: var(--fg); text-decoration: none; padding: 2px 9px; border: 1px solid var(--line) }
+  a[aria-current] { color: var(--bg); background: var(--accent); border-color: var(--accent) }
+  #themes { margin-left: auto; display: flex; gap: 6px }
+  p { margin: 0 0 8px }
+  img { display: block; max-width: 100%; max-height: calc(100vh - 100px); border: 1px solid var(--line) }
+</style>
+<nav id="views"></nav>
+<p id="words"></p>
+<img id="picture" alt="">
+<script>
+  const views = {
+    list: ["List", "The timers. One of them is running, so its row shows the time left."],
+    running: ["Running", "The time left, the round, and how long ago the last one ended."],
+    end: ["End", "A time has ended: the window lights up and counts the time since then."],
+    setup: ["Set-up", "The set-up of a timer. The label of the field in use is in the accent colour."],
+    "setup-two": ["Set-up, two times", "A timer with two times in a round, which start by themselves."],
+    two: ["Two times", "The second time of a round, with its label."],
+    launcher: ["Launcher", "The Omarchy launcher finds the app, with its icon."],
+    toast: ["Notification", "The window is closed: the end comes as a notification."],
+    narrow: ["Narrow", "The list, a running timer and its end in a narrow window."],
+    wide: ["Wide", "A running timer in a wide window."],
+  }
+  const asked = new URLSearchParams(location.search)
+  const view = views[asked.get("view")] ? asked.get("view") : "running"
+  const theme = asked.get("theme") === "light" ? "light" : "dark"
+  document.documentElement.classList.toggle("light", theme === "light")
+  const link = (v, t, words, on) => {
+    const a = document.createElement("a")
+    a.href = `?view=${v}&theme=${t}`
+    a.textContent = words
+    if (on) a.setAttribute("aria-current", "page")
+    return a
+  }
+  const nav = document.getElementById("views")
+  for (const v in views) nav.append(link(v, theme, views[v][0], v === view))
+  const themes = document.createElement("span")
+  themes.id = "themes"
+  themes.append(link(view, "dark", "Tokyo Night", theme === "dark"), link(view, "light", "Catppuccin Latte", theme === "light"))
+  nav.append(themes)
+  document.getElementById("words").textContent = views[view][1]
+  const picture = document.getElementById("picture")
+  picture.src = `${theme}-${view}.webp`
+  picture.alt = views[view][1]
+</script>
+</html>
