@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Interval Timer
+Comment=Count the time between rounds
+Exec=@BIN@
+Icon=interval-timer
+Terminal=false
+Categories=Utility;Clock;
+Keywords=timer;interval;countdown;stopwatch;rounds;clock;
+StartupWMClass=interval-timer
