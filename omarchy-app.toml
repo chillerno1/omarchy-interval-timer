@@ -1,0 +1,6 @@
+name = "Interval Timer"
+tagline = "A keyboard-driven timer that follows your theme, for rest between sets, focus and break, or any rounds"
+category = "Utilities"
+icon = "share/interval-timer.svg"
+screenshot = "preview.png"
+install = "git clone https://github.com/chillerno1/omarchy-interval-timer && ./omarchy-interval-timer/install.sh"
